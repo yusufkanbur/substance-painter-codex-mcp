@@ -62,7 +62,7 @@ painter_status()
 - `search_resources`, `retrieve_resource`, `import_resource`, `list_shelves`, `shelf_action`, `list_layer_stack_resources`, `update_layer_stack_resource`.
 - `display_settings`, `set_display_resource`, `set_tone_mapping`.
 - `show_main_window`, `ui_layout`, `painter_log`.
-- `baking_common_parameters`, `execute_baking_js`.
+- `baking_common_parameters`, `set_baking_common_parameters`, `baking_texture_set_parameters`, `set_baking_texture_set_parameters`, `bake_texture_set`, `bake_texture_sets`, `execute_baking_js`.
 - `insert_layer`, `selected_layers`.
 - `export_textures`, `export_textures_with_config`.
 
@@ -85,4 +85,4 @@ Adobe's Remote Scripting API executes commands inside the running Painter proces
 
 Some layer operations depend on the `substance_painter.layerstack` module available in newer Painter builds. If a convenience layer tool fails because Adobe changed that surface, use `get_api_info` and `execute_python_json` to inspect and call the current API directly.
 
-Baking is exposed by Painter primarily through the JavaScript API surface in Adobe's public examples. Use `baking_common_parameters` for the documented common settings entry point, and `execute_baking_js` for explicit `alg.baking.*` workflows available in your installed Painter build.
+Baking is exposed by Painter primarily through the JavaScript API surface in Adobe's public examples. Use `baking_common_parameters` and `baking_texture_set_parameters` to inspect settings, `set_baking_common_parameters` and `set_baking_texture_set_parameters` to configure them, and `bake_texture_set` or `bake_texture_sets` to run bakes. `execute_baking_js` remains available for explicit `alg.baking.*` workflows in your installed Painter build.

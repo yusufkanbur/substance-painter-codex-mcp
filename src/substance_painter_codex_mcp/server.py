@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import os
 import sys
 from pathlib import Path
@@ -1485,6 +1486,126 @@ def baking_common_parameters(
 ) -> dict[str, Any]:
     """Return common baking parameters through Painter's JavaScript API."""
     return execute_js("alg.baking.commonBakingParameters()", timeout=timeout, host=host, port=port)
+
+
+@mcp.tool()
+def set_baking_common_parameters(
+    parameters: dict[str, Any],
+    timeout: float = 60.0,
+    host: str | None = None,
+    port: int | None = None,
+) -> dict[str, Any]:
+    """Set common baking parameters through Painter's JavaScript API."""
+    code = f"alg.baking.setCommonBakingParameters({json.dumps(parameters)})"
+    return execute_js(code, timeout=timeout, host=host, port=port)
+
+
+@mcp.tool()
+def baking_texture_set_parameters(
+    texture_set_name: str,
+    timeout: float = 60.0,
+    host: str | None = None,
+    port: int | None = None,
+) -> dict[str, Any]:
+    """Return baking parameters for one Texture Set through Painter's JavaScript API."""
+    code = f"alg.baking.textureSetBakingParameters({json.dumps(texture_set_name)})"
+    return execute_js(code, timeout=timeout, host=host, port=port)
+
+
+@mcp.tool()
+def set_baking_texture_set_parameters(
+    texture_set_name: str,
+    parameters: dict[str, Any],
+    timeout: float = 60.0,
+    host: str | None = None,
+    port: int | None = None,
+) -> dict[str, Any]:
+    """Set baking parameters for one Texture Set through Painter's JavaScript API."""
+    code = f"alg.baking.setTextureSetBakingParameters({json.dumps(texture_set_name)}, {json.dumps(parameters)})"
+    return execute_js(code, timeout=timeout, host=host, port=port)
+
+
+@mcp.tool()
+def baking_curvature_method(
+    timeout: float = 60.0,
+    host: str | None = None,
+    port: int | None = None,
+) -> dict[str, Any]:
+    """Return the current curvature baking method through Painter's JavaScript API."""
+    return execute_js("alg.baking.curvatureMethod()", timeout=timeout, host=host, port=port)
+
+
+@mcp.tool()
+def set_baking_curvature_method(
+    method: str = "FromMesh",
+    timeout: float = 60.0,
+    host: str | None = None,
+    port: int | None = None,
+) -> dict[str, Any]:
+    """Set the curvature baking method through Painter's JavaScript API."""
+    code = f"alg.baking.setCurvatureMethod({json.dumps(method)})"
+    return execute_js(code, timeout=timeout, host=host, port=port)
+
+
+@mcp.tool()
+def bake_texture_set(
+    texture_set_name: str,
+    timeout: float = 600.0,
+    host: str | None = None,
+    port: int | None = None,
+) -> dict[str, Any]:
+    """Bake mesh maps for one Texture Set through Painter's JavaScript API."""
+    code = f"alg.baking.bake({json.dumps(texture_set_name)})"
+    return execute_js(code, timeout=timeout, host=host, port=port)
+
+
+@mcp.tool()
+def bake_texture_sets(
+    texture_set_names: list[str] | None = None,
+    timeout: float = 1200.0,
+    host: str | None = None,
+    port: int | None = None,
+) -> dict[str, Any]:
+    """Bake mesh maps for selected Texture Sets, or all Texture Sets when no names are provided."""
+    return _run_python_json(
+        """
+import json
+import substance_painter as sp
+
+names = args.get("texture_set_names")
+if not names:
+    names = [texture_set.name() for texture_set in sp.textureset.all_texture_sets()]
+results = []
+for name in names:
+    script = f"alg.baking.bake({json.dumps(name)})"
+    results.append({"texture_set": name, "result": sp.js.evaluate(script)})
+result = results
+""",
+        {"texture_set_names": texture_set_names},
+        timeout=timeout,
+        host=host,
+        port=port,
+    )
+
+
+@mcp.tool()
+def select_baking_high_definition_meshes(
+    timeout: float = 60.0,
+    host: str | None = None,
+    port: int | None = None,
+) -> dict[str, Any]:
+    """Open Painter's high-definition mesh selector through the baking JavaScript API."""
+    return execute_js("alg.baking.selectHighDefinitionMeshes()", timeout=timeout, host=host, port=port)
+
+
+@mcp.tool()
+def select_baking_cage_mesh(
+    timeout: float = 60.0,
+    host: str | None = None,
+    port: int | None = None,
+) -> dict[str, Any]:
+    """Open Painter's cage mesh selector through the baking JavaScript API."""
+    return execute_js("alg.baking.selectCageMesh()", timeout=timeout, host=host, port=port)
 
 
 @mcp.tool()
