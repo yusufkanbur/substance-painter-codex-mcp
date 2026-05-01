@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "substance-painter-codex-mcp"
+version = "0.1.0"
+description = "Codex MCP server for controlling Adobe Substance 3D Painter through Remote Scripting."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "yusufkanbur" }]
+dependencies = [
+  "mcp>=1.0.0",
+]
+
+[project.scripts]
+substance-painter-codex-mcp = "substance_painter_codex_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/substance_painter_codex_mcp"]
